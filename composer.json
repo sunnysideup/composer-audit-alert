@@ -1,0 +1,45 @@
+{
+  "name": "sunnysideupcomposer-audit-alert",
+  "description": "Composer Audit Alert lets you know (on slack or otherwise) if there are any advisories against any packages.",
+  "type": "silverstripe-vendormodule",
+  "keywords": [
+    "composer",
+    "security",
+    "patch",
+    "alert",
+    "slack",
+    "out-of-date",
+    "update",
+    "upgrade",
+    "live fix"
+  ],
+  "license": "BSD-3-Clause",
+  "require": {
+    "silverstripe/framework": "^6.0",
+    "silverstripe/admin": "^3.0"
+  },
+  "require-dev": {},
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\ComposerAuditAlert\\": "src/"
+    }
+  },
+  "extra": {
+    "expose": [
+      "client/dist"
+    ]
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "bin": [
+    "bin/sake-npm-build-sunnysideupcomposer-audit-alert.sh",
+    "bin/sake-npm-watch-sunnysideupcomposer-audit-alert.sh"
+  ],
+  "authors": [
+    {
+      "name": "Nicolaas Thiemen Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
+    }
+  ]
+}
