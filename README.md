@@ -1,18 +1,12 @@
 # Composer Audit Alert
 
-[![Build Status](https://travis-ci.org/sunnysideupcomposer-audit-alert.svg?branch=master)](https://travis-ci.org/sunnysideupcomposer-audit-alert)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/sunnysideupcomposer-audit-alert/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/sunnysideupcomposer-audit-alert/?branch=master)
-[![codecov.io](https://codecov.io/github/sunnysideupcomposer-audit-alert/coverage.svg?branch=master)](https://codecov.io/github/sunnysideupcomposer-audit-alert?branch=master)
+[![Build Status](https://travis-ci.org/sunnysideup/composer-audit-alert.svg?branch=master)](https://travis-ci.org/sunnysideup/composer-audit-alert)
+[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/sunnysideup/composer-audit-alert/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/sunnysideup/composer-audit-alert/?branch=master)
+[![codecov.io](https://codecov.io/github/sunnysideup/composer-audit-alert/coverage.svg?branch=master)](https://codecov.io/github/sunnysideup/composer-audit-alert?branch=master)
 
-[![Latest Stable Version](https://poser.pugx.org/sunnysideupcomposer-audit-alert/version)](https://packagist.org/packages/sunnysideupcomposer-audit-alert)
-[![License](https://poser.pugx.org/sunnysideupcomposer-audit-alert/license)](https://packagist.org/packages/sunnysideupcomposer-audit-alert)
-[![Monthly Downloads](https://poser.pugx.org/sunnysideupcomposer-audit-alert/d/monthly)](https://packagist.org/packages/sunnysideupcomposer-audit-alert)
-
-## Documentation
-
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideupcomposer-audit-alert/classes.xhtml)
+[![Latest Stable Version](https://poser.pugx.org/sunnysideup/composer-audit-alert/version)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
+[![License](https://poser.pugx.org/sunnysideup/composer-audit-alert/license)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
+[![Monthly Downloads](https://poser.pugx.org/sunnysideup/composer-audit-alert/d/monthly)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
 
 ## Requirements
 
@@ -25,17 +19,17 @@ See [composer.json](composer.json) for details.
 ## Installation
 
 ```shell
-composer require sunnysideupcomposer-audit-alert
+composer require sunnysideup/composer-audit-alert
 ```
 
 ### Configuration
 
-In the `_config` folder you will find the `sunnysideupcomposer-audit-alert.yml.example`
+In the `_config` folder you will find the `sunnysideup/composer-audit-alert.yml.example`
 file that shows options for the configuration of this module.
 
 We recommend that you:
 
-1. copy these `sunnysideupcomposer-audit-alert.yml.example` files into your
+1. copy these `sunnysideup/composer-audit-alert.yml.example` files into your
    `app/_config` folder (where available - otherwise search for `private static $` in the module to see what can be configured)
 2. remove the .example extension,
 3. delete the lines you do not care about, and
@@ -56,6 +50,3 @@ For example, we can write tests for this module.
 
 Sunny Side Up Ltd.
 
-## Looking for Silverstripe Modules?
-
-To find other modules, please visit [ssmods.com](https://ssmods.com/).
