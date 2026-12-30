@@ -22,7 +22,7 @@ final class Config
     ) {
     }
 
-    public static function load(string $path): self
+    public static function load(string $path, bool $needsSlack = true): self
     {
         $file = self::readEnvFile("$path/.env");
         $get = static function (string $key, string $default = '') use ($file): string {
@@ -32,7 +32,7 @@ final class Config
         };
 
         $webhook = $get('SLACK_WEBHOOK');
-        if ($webhook === '') {
+        if ($webhook === '' && $needsSlack) {
             throw new RuntimeException("AUDIT_ALERT_SLACK_WEBHOOK is not set (looked in the environment and $path/.env)");
         }
 

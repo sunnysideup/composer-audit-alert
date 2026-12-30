@@ -23,6 +23,14 @@ final class Slack
         return str_replace(['&', '<', '>'], ['&amp;', '&lt;', '&gt;'], $text);
     }
 
+    /** Turns a Slack message into something readable in a terminal. */
+    public static function toPlainText(string $text): string
+    {
+        $text = (string) preg_replace('/<([^|>]+)\|[^>]*>/', "\n    $1", $text);
+
+        return str_replace(['*', '`', '&lt;', '&gt;', '&amp;'], ['', '', '<', '>', '&'], $text);
+    }
+
     /** @param array<string, mixed>|null $json Sent as a POST when given */
     public static function request(string $url, ?array $json = null): bool
     {

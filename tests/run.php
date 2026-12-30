@@ -70,6 +70,18 @@ $advisories = static function (int $count): string {
 };
 $clean = '{"advisories":[]}';
 
+$dry = static function (string $audit) use ($dir, $env): array {
+    $env = ['FAKE_AUDIT' => $audit] + $env;
+    $process = proc_open([PHP_BINARY, __DIR__ . '/../bin/composer-audit-alert', "--path=$dir", '--dry-run'], [1 => ['pipe', 'w']], $pipes, null, $env);
+    $output = (string) stream_get_contents($pipes[1]);
+
+    return [proc_close($process), $output];
+};
+file_put_contents("$dir/log", '');
+$check('dry run shows findings', $dry($advisories(2)), 0, 'Kate & Co: 2 known vulnerabilities', 'CRITICAL a/b 1.2.3 - Bad <thing> 2 (CVE-2)');
+$check('dry run shows all clear', $dry($clean), 0, 'no known vulnerabilities');
+$check('dry run sends and saves nothing', [is_file($state) ? 1 : 0, (string) file_get_contents("$dir/log")], 0);
+
 $check('test message', $run($clean, '--test'), 0, 'test from *Kate &amp; Co*');
 
 $first = $run($clean);

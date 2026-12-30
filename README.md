@@ -33,6 +33,12 @@ Add `/.composer-audit-alert/` to `.gitignore`, then send a test message:
 vendor/bin/composer-audit-alert --test
 ```
 
+To run the real check and see the result in your terminal, without using Slack:
+
+```shell
+vendor/bin/composer-audit-alert --dry-run
+```
+
 Finally, add a cron job. This one runs every six hours:
 
 ```cron

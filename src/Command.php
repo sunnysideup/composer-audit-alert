@@ -11,10 +11,11 @@ use Throwable;
 final class Command
 {
     private const USAGE = <<<'TXT'
-        Usage: composer-audit-alert [--test] [--path=/path/to/project]
+        Usage: composer-audit-alert [--dry-run] [--test] [--path=/path/to/project]
 
-          --test   send a test message to Slack and stop
-          --path   project to check (default: the project this is installed in)
+          --dry-run   run the check and show the result here, without using Slack
+          --test      send a test message to Slack and stop
+          --path      project to check (default: the project this is installed in)
 
         TXT;
 
@@ -23,9 +24,12 @@ final class Command
     {
         $path = null;
         $test = false;
+        $dryRun = false;
         foreach ($args as $arg) {
             if ($arg === '--test') {
                 $test = true;
+            } elseif ($arg === '--dry-run') {
+                $dryRun = true;
             } elseif (str_starts_with($arg, '--path=')) {
                 $path = substr($arg, 7);
             } else {
@@ -37,7 +41,13 @@ final class Command
 
         try {
             $path ??= InstalledVersions::getRootPackage()['install_path'];
-            $config = Config::load(realpath($path) ?: throw new RuntimeException("no such folder: $path"));
+            $config = Config::load(realpath($path) ?: throw new RuntimeException("no such folder: $path"), !$dryRun);
+            if ($dryRun) {
+                $result = (new Auditor($config))->run();
+                echo "$config->siteName: " . Slack::toPlainText($result->message) . "\n";
+
+                return $result->fingerprint === Result::ERROR ? 1 : 0;
+            }
             $slack = new Slack($config->slackWebhook);
             if ($test) {
                 $slack->send(':wave: composer-audit-alert test from *' . Slack::escape($config->siteName) . '*.');

@@ -46,7 +46,9 @@ final class Auditor
     {
         // www-data often has no writable home folder, so give Composer one.
         $env = getenv();
-        $env['COMPOSER_HOME'] ??= "{$this->config->stateDir}/composer";
+        if (!isset($env['COMPOSER_HOME']) && !is_writable($env['HOME'] ?? '')) {
+            $env['COMPOSER_HOME'] = "{$this->config->stateDir}/composer";
+        }
 
         $composer = str_ends_with($this->config->composer, '.phar')
             ? [PHP_BINARY, $this->config->composer]
