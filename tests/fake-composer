@@ -1,0 +1,10 @@
+#!/usr/bin/env php
+<?php
+
+// Stands in for Composer: prints whatever the test put in FAKE_AUDIT.
+$output = getenv('FAKE_AUDIT');
+if ($output === 'fail') {
+    fwrite(STDERR, 'Could not reach <packagist.org>');
+    exit(100);
+}
+echo $output;

@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
+require $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
+
+exit(Sunnysideup\ComposerAuditAlert\Command::main(array_slice($argv, 1)));

@@ -1,20 +1,16 @@
 # Composer Audit Alert
 
-[![Build Status](https://travis-ci.org/sunnysideup/composer-audit-alert.svg?branch=master)](https://travis-ci.org/sunnysideup/composer-audit-alert)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/sunnysideup/composer-audit-alert/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/sunnysideup/composer-audit-alert/?branch=master)
-[![codecov.io](https://codecov.io/github/sunnysideup/composer-audit-alert/coverage.svg?branch=master)](https://codecov.io/github/sunnysideup/composer-audit-alert?branch=master)
+[![CI](https://github.com/sunnysideup/composer-audit-alert/actions/workflows/ci.yml/badge.svg)](https://github.com/sunnysideup/composer-audit-alert/actions/workflows/ci.yml)
 
-[![Latest Stable Version](https://poser.pugx.org/sunnysideup/composer-audit-alert/version)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
-[![License](https://poser.pugx.org/sunnysideup/composer-audit-alert/license)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
-[![Monthly Downloads](https://poser.pugx.org/sunnysideup/composer-audit-alert/d/monthly)](https://packagist.org/packages/sunnysideup/composer-audit-alert)
+Checks the Composer packages installed on your site for known vulnerabilities and tells you on Slack.
+
+It works with any PHP project that uses Composer, including Craft CMS and Silverstripe, and does not depend on any other package.
 
 ## Requirements
 
-See [composer.json](composer.json) for details.
-
-### Suggested modules
-
-See [composer.json](composer.json) for details.
+- PHP 8.1+ with the curl extension
+- Composer 2.7+ on the server
+- a [Slack incoming webhook](https://api.slack.com/messaging/webhooks)
 
 ## Installation
 
@@ -22,31 +18,61 @@ See [composer.json](composer.json) for details.
 composer require sunnysideup/composer-audit-alert
 ```
 
-### Configuration
+Do not use `--dev`: it has to be there in production.
 
-In the `_config` folder you will find the `sunnysideup/composer-audit-alert.yml.example`
-file that shows options for the configuration of this module.
+Add this to the project's `.env` file (real environment variables work too, and win):
 
-We recommend that you:
+```dotenv
+AUDIT_ALERT_SLACK_WEBHOOK="https://hooks.slack.com/services/XXX/YYY/ZZZ"
+AUDIT_ALERT_SITE_NAME="example.co.nz"
+```
 
-1. copy these `sunnysideup/composer-audit-alert.yml.example` files into your
-   `app/_config` folder (where available - otherwise search for `private static $` in the module to see what can be configured)
-2. remove the .example extension,
-3. delete the lines you do not care about, and
-4. adjust the configurations that you would like to use.
+Add `/.composer-audit-alert/` to `.gitignore`, then send a test message:
+
+```shell
+vendor/bin/composer-audit-alert --test
+```
+
+Finally, add a cron job. This one runs every six hours:
+
+```cron
+17 */6 * * * php /container/application/vendor/bin/composer-audit-alert
+```
+
+## When you get a message
+
+- the list of known vulnerabilities changes
+- a check fails, for example because Packagist cannot be reached
+- everything is fine again
+- every 7 days while something is still not fixed
+
+If there is nothing wrong from the start, you hear nothing.
+
+## Optional settings
+
+| Variable | Default | What it does |
+|---|---|---|
+| `AUDIT_ALERT_HEARTBEAT_URL` | none | Called after each completed check (e.g. healthchecks.io), so that you find out if the checks stop |
+| `AUDIT_ALERT_REMIND_DAYS` | `7` | Days between reminders |
+| `AUDIT_ALERT_STATE_DIR` | `.composer-audit-alert` in the project | Must be writable by the cron user and outside the web root |
+| `AUDIT_ALERT_COMPOSER` | `composer` | Full path to Composer or to a `composer.phar` |
+
+To check another project, use `--path=/path/to/project`. It then uses that project's `.env`.
+
+## Good to know
+
+- Only published advisories are found. Development packages are not checked.
+- It runs as the site's own user, so someone who has hacked the site can turn it off.
 
 ## Contributing
 
-We welcome any contributions.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
+We welcome any contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for more details. Run the tests with `composer test`.
 
 ## Paid assistance
 
 You can pay us to create an improved / adapted version of this module for your own projects.
 Please contact us if you like to find out more: [www.sunnysideup.co.nz](https://www.sunnysideup.co.nz).
-For example, we can write tests for this module.
 
 ## Author
 
 Sunny Side Up Ltd.
-
